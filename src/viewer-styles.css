@@ -1,0 +1,324 @@
+/* Viewer 页面样式 - 使用 Shadcn UI */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.viewer-layout {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+/* 加载状态 */
+.viewer-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* 头部样式 */
+.viewer-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 0 48px;
+  height: auto;
+  line-height: normal;
+}
+
+.viewer-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon {
+  font-size: 32px;
+  color: #fff;
+}
+
+.viewer-header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* Statistics styles moved to component */
+
+/* 内容区域 */
+.viewer-content {
+  padding: 24px 48px;
+  min-height: calc(100vh - 200px);
+}
+
+.content-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.timeline-card,
+.empty-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Card styles moved to component */
+
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.card-title > span:first-child {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  color: #999;
+  font-weight: normal;
+}
+
+/* Card body styles moved to component */
+
+/* Timeline 样式 */
+.ant-timeline-wrapper {
+  padding: 16px 0;
+}
+
+/* 跳转控件 */
+.timeline-jump-controls {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+}
+
+.timeline-jump-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+}
+
+.ant-timeline-wrapper .ant-timeline-item {
+  padding-bottom: 32px;
+}
+
+/* Badge styles moved to component */
+
+.timeline-item-wrapper {
+  width: 100%;
+}
+
+/* Accordion styles moved to component */
+
+.timeline-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.timeline-header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.event-type-tag {
+  font-weight: 600;
+  font-size: 12px;
+  margin: 0;
+}
+
+.event-name {
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-time {
+  color: #999;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meta-tag {
+  font-family: 'Consolas', monospace;
+  font-size: 11px;
+}
+
+/* Accordion content styles moved to component */
+
+/* JSON Viewer 样式 */
+.json-viewer-wrapper {
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 0 0 8px 8px;
+}
+
+.json-section {
+  margin-bottom: 16px;
+}
+
+.json-section:last-child {
+  margin-bottom: 0;
+}
+
+.json-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  border-radius: 6px;
+  border-left: 3px solid #667eea;
+}
+
+.json-viewer-wrapper .react-json-view {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important;
+}
+
+/* 空状态 */
+.empty-card {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-description h3 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.empty-description p {
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.empty-example {
+  background: #fafafa;
+  border: 2px dashed #d9d9d9;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.empty-example strong {
+  display: block;
+  margin-bottom: 12px;
+  color: #667eea;
+  font-size: 14px;
+}
+
+.empty-example pre {
+  margin: 0;
+  padding: 12px;
+  background: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+  overflow-x: auto;
+  color: #333;
+  font-family: 'Courier New', monospace;
+}
+
+/* 页脚 */
+.viewer-footer {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+}
+
+.viewer-footer span {
+  margin: 0 8px;
+}
+
+/* Floating button styles moved to component */
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .viewer-header {
+    padding: 0 20px;
+  }
+
+  .viewer-header-content {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .viewer-content {
+    padding: 16px;
+  }
+
+  /* Card body padding handled by component */
+
+  .timeline-panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #65398d 100%);
+}

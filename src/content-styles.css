@@ -1,0 +1,180 @@
+/* 浮动面板样式 - 使用 Ant Design */
+#sse-timeline-extension-root {
+  position: fixed;
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* 浮动面板 */
+.sse-floating-panel {
+  position: fixed;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  width: 480px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 999999;
+}
+
+.sse-floating-panel.minimized {
+  height: auto;
+  max-height: none;
+}
+
+/* 面板头部 */
+.sse-panel-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: move;
+  user-select: none;
+  border-radius: 12px 12px 0 0;
+}
+
+.sse-panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sse-panel-controls {
+  display: flex;
+  gap: 4px;
+}
+
+/* 面板主体 */
+.sse-panel-body {
+  padding: 16px;
+  overflow-y: auto;
+  max-height: calc(80vh - 60px);
+  background: #fafafa;
+}
+
+.sse-input-section {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.sse-button-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 时间轴部分 */
+.sse-timeline-section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.sse-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.sse-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Timeline 组件样式覆盖 */
+.sse-floating-panel .ant-timeline-wrapper {
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* 跳转控件在浮动面板中的样式 */
+.sse-floating-panel .timeline-jump-controls {
+  margin-bottom: 16px;
+  padding: 8px;
+}
+
+.sse-floating-panel .timeline-jump-hint {
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.sse-floating-panel .ant-timeline-item {
+  padding-bottom: 16px;
+}
+
+/* Badge序号样式 */
+.sse-floating-panel .timeline-panel-header .ant-badge {
+  margin-right: 6px;
+}
+
+.sse-floating-panel .timeline-panel-header .ant-badge-count {
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+  font-size: 10px;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+}
+
+.sse-floating-panel .timeline-collapse .ant-collapse-item {
+  margin-bottom: 6px;
+}
+
+.sse-floating-panel .timeline-collapse .ant-collapse-header {
+  padding: 8px 12px !important;
+  font-size: 13px;
+}
+
+.sse-floating-panel .json-viewer-wrapper {
+  padding: 12px;
+}
+
+.sse-floating-panel .react-json-view {
+  font-size: 12px !important;
+}
+
+/* JSON sections in floating panel */
+.sse-floating-panel .json-section {
+  margin-bottom: 12px;
+}
+
+.sse-floating-panel .json-section-title {
+  font-size: 12px;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+}
+
+/* 滚动条美化 */
+.sse-panel-body::-webkit-scrollbar,
+.sse-floating-panel .ant-timeline-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sse-panel-body::-webkit-scrollbar-track,
+.sse-floating-panel .ant-timeline-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.sse-panel-body::-webkit-scrollbar-thumb,
+.sse-floating-panel .ant-timeline-wrapper::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 3px;
+}
+
+.sse-panel-body::-webkit-scrollbar-thumb:hover,
+.sse-floating-panel .ant-timeline-wrapper::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #65398d 100%);
+}

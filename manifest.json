@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "李小胖",
+  "version": "1.0.0",
+  "description": "Display Server-Sent Events data with timeline visualization",
+  "icons": {
+    "16": "icons/icon16.jpeg"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "李小胖",
+    "default_icon": {
+      "16": "icons/icon16.jpeg"
+
+    }
+  },
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
