@@ -8,6 +8,7 @@ const manifestJson = require('../manifest.json');
 const version = manifestJson.version || packageJson.version;
 const outputDir = path.join(__dirname, '../release');
 const outputFile = `sse-李小胖-v${version}.zip`;
+const extractDir = path.join(outputDir, `sse-李小胖-v${version}`);
 
 console.log(`📦 开始打包扩展 v${version}...`);
 
@@ -45,6 +46,49 @@ output.on('close', () => {
   console.log(`📄 文件: ${outputFile}`);
   console.log(`📦 大小: ${size} MB`);
   console.log(`📁 位置: ${path.join(outputDir, outputFile)}`);
+  
+  // 自动解压
+  console.log(`\n📂 开始解压...`);
+  const zipPath = path.join(outputDir, outputFile);
+  let extracted = false;
+  
+  // 确保解压目录存在
+  fs.ensureDirSync(extractDir);
+  
+  // 方法1: 尝试使用系统命令解压（无需额外依赖）
+  try {
+    const { execSync } = require('child_process');
+    if (process.platform === 'win32') {
+      // Windows 使用 PowerShell 解压到指定目录
+      // 转义路径中的单引号和反斜杠
+      const escapedZipPath = zipPath.replace(/'/g, "''").replace(/\\/g, '/');
+      const escapedExtractDir = extractDir.replace(/'/g, "''").replace(/\\/g, '/');
+      execSync(`powershell -Command "Expand-Archive -Path '${escapedZipPath}' -DestinationPath '${escapedExtractDir}' -Force"`, { stdio: 'pipe' });
+      extracted = true;
+    } else {
+      // Linux/Mac 使用 unzip 解压到指定目录
+      execSync(`unzip -o '${zipPath}' -d '${extractDir}'`, { stdio: 'pipe' });
+      extracted = true;
+    }
+  } catch (error) {
+    // 系统命令失败，尝试使用 adm-zip
+    try {
+      const AdmZip = require('adm-zip');
+      const zip = new AdmZip(zipPath);
+      zip.extractAllTo(extractDir, true);
+      extracted = true;
+    } catch (e) {
+      console.error('❌ 解压失败:', error.message || e.message);
+      console.log('💡 提示: 可以手动解压压缩包，或安装 adm-zip: npm install --save-dev adm-zip');
+      extracted = false;
+    }
+  }
+  
+  if (extracted) {
+    console.log(`✅ 解压完成！`);
+    console.log(`📁 解压位置: ${extractDir}`);
+  }
+  
   console.log(`\n下一步:`);
   console.log(`1. 检查 icons 文件夹中的图标`);
   console.log(`2. 访问 Chrome Web Store Developer Dashboard`);
